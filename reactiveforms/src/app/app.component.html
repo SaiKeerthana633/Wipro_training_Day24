@@ -1,0 +1,34 @@
+<h2>Student Management</h2>
+
+<!-- Input Form -->
+<div>
+    <input [(ngModel)]="newStudent.studentId" placeholder="studentId" />
+  <input [(ngModel)]="newStudent.name" placeholder="Name" />
+  <input [(ngModel)]="newStudent.city" placeholder="City" />
+  <button (click)="addStudent()" class="inline_button">
+    {{ editingIndex === null ? 'Add' : 'Update' }}
+  </button>
+</div>
+
+<!-- Table -->
+<table border="1" cellpadding="5" style="margin-top: 10px;">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>City</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let student of students; let i = index">
+      <td>{{ student.studentId }}</td>
+      <td>{{ student.name }}</td>
+      <td>{{ student.city }}</td>
+      <td>
+        <button (click)="editStudent(i)" style="margin-right: 10px;" class="inline_button">Edit</button>
+        <button (click)="deleteStudent(i)" style="background-color: red;" class="inline_button">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
